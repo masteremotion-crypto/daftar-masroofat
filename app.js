@@ -2002,9 +2002,10 @@ grant select, insert, update, delete on table public.attendance to anon, authent
     toast(ok ? 'تم تحديث البيانات' : 'تعذر التحديث، تحقق من الإنترنت', ok ? 'success' : 'error');
   };
 
-  store.onChange(render);
-  store.onRemoteEvent((msg) => toast(`🔔 ${msg}`, 'live', 4200));
+store.onChange(render);
+store.onRemoteEvent((msg) => {
+  toast(msg, 'info');
+});
 
-  // Boot
-  store.init();
-})();
+// Boot
+store.init();
