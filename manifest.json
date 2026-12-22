@@ -1,0 +1,22 @@
+{
+  "name": "دفتر المصروفات - تسجيل مصروفات الدروس",
+  "short_name": "دفتر المصروفات",
+  "description": "تطبيق موبايل يربط بين عدة هواتف لحظياً لتسجيل مصروفات الدروس للطلبة وإصدار إيصالات واتساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F6F5",
+  "theme_color": "#0F766E",
+  "categories": ["education", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Notebook body -->
+  <rect x="116" y="96" width="280" height="320" rx="34" fill="#FFFFFF"/>
+  <!-- Spine bar -->
+  <rect x="336" y="96" width="60" height="320" rx="30" fill="#CCFBF1"/>
+  <rect x="336" y="96" width="24" height="320" fill="#CCFBF1"/>
+  <!-- Lines -->
+  <rect x="156" y="160" width="144" height="18" rx="9" fill="#0F766E" opacity="0.22"/>
+  <rect x="156" y="210" width="112" height="18" rx="9" fill="#0F766E" opacity="0.22"/>
+  <rect x="156" y="260" width="132" height="18" rx="9" fill="#0F766E" opacity="0.22"/>
+  <!-- Sync / Check badge -->
+  <circle cx="176" cy="340" r="54" fill="url(#gold)" stroke="#FFFFFF" stroke-width="10"/>
+  <path d="M153 341 L169 357 L200 324" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ring bindings on right (RTL notebook) -->
+  <circle cx="366" cy="156" r="11" fill="#0F766E"/>
+  <circle cx="366" cy="222" r="11" fill="#0F766E"/>
+  <circle cx="366" cy="288" r="11" fill="#0F766E"/>
+  <circle cx="366" cy="354" r="11" fill="#0F766E"/>
+</svg>
