@@ -404,17 +404,19 @@ grant select, insert, update, delete on table public.attendance to anon, authent
       </form>
     `);
 
-    document.getElementById('pin-form').onsubmit = (e) => {
-      e.preventDefault();
-      const pin = new FormData(e.target).get('pin').trim();
-      const matched = store.state.staff_members.some(
-  (s) => s.role === 'admin' && String(s.pin || '').trim() === pin
-);
-      if (matched) {
-        closeModal();
-        callback();
-      } else {
-       toast('الرقم السري غير صحيح', 'error');
+   document.getElementById('pin-form').onsubmit = (e) => {
+  e.preventDefault();
+  const pin = String(new FormData(e.target).get('pin') || '').trim();
+  const matched = store.state.staff_members.some(
+    (s) => s.role === 'admin' && String(s.pin || '').trim() === pin
+  );
+  if (matched) {
+    closeModal();
+    callback();
+  } else {
+    toast('الرقم السري غير صحيح', 'error');
+  }
+};
       }
     ;
   }
