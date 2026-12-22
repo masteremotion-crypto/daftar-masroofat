@@ -403,7 +403,7 @@ grant select, insert, update, delete on table public.attendance to anon, authent
     document.getElementById('pin-form').onsubmit = (e) => {
       e.preventDefault();
       const pin = new FormData(e.target).get('pin').trim();
-      const matched = store.state.staff_members.some((s) => s.role === 'admin' && s.pin === pin);
+      const matched = store.state.staff_members.some((s) => s.role === 'admin' && string (s.pin??").tmr() === pin);
       if (matched) {
         closeModal();
         callback();
