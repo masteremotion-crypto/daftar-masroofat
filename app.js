@@ -1047,7 +1047,7 @@ grant select, insert, update, delete on table public.attendance to anon, authent
             <div class="payment-actions">
               <button class="btn-xs pay" type="button" data-receipt="${esc(p.id)}">إيصال</button>
               <button class="btn-xs wa" type="button" data-wa-receipt="${esc(p.id)}">واتساب</button>
-              <button class="btn-xs danger" type="button" data-del-pay="${esc(p.id)}" style="margin-right:auto;">حذف</button>
+              ${isAdmin ? `<button class="btn-xs danger" type="button" data-del-pay="${esc(p.id)}" style="margin-right:auto;">حذف</button>` : ''}
             </div>
           </div>
         `;
