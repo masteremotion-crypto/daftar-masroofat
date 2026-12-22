@@ -371,23 +371,19 @@ grant select, insert, update, delete on table public.attendance to anon, authent
     };
   }
 
- function requirePinIfProtected(actionLabel, callback) {
-  const active = store.getActiveStaff();
-  const adminWithPin = store.state.staff_members.find(
-    (s) => s.role === 'admin' && String(s.pin ?? '').trim() !== ''
-  );
-
-  // لو المدير الحالي مفعل وله PIN، نفّذ مباشرة
-  if (active && active.role === 'admin' && String(active.pin ?? '').trim() !== '') {
-    callback();
-    return;
-  }
-
-  // لو مفيش أي حساب مدير له PIN في النظام، امنع التنفيذ واطلب ضبطه
-  if (!adminWithPin) {
-    toast('يرجى ضبط رقم سري (PIN) لحساب المدير أولاً', 'error');
-    return;
-  }
+  function requirePinIfProtected(actionLabel, callback) {
+    const active = store.getActiveStaff();
+    // If active staff is admin without pin, allow immediately.
+    // If an admin account has a PIN and the current user is an assistant, ask for Admin PIN.
+    const adminWithPin = store.state.staff_members.find((s) => s.role === 'admin' && s.pin);
+    if (!adminWithPin || (active && active.role === 'admin' && !active.pin)) {
+      callback();
+      return;
+    }
+    if (active && active.role === 'admin' && active.pin) {
+      callback();
+      return;
+    }
 
     openModal(`
       <div class="sheet-header">
@@ -1047,7 +1043,7 @@ grant select, insert, update, delete on table public.attendance to anon, authent
             <div class="payment-actions">
               <button class="btn-xs pay" type="button" data-receipt="${esc(p.id)}">إيصال</button>
               <button class="btn-xs wa" type="button" data-wa-receipt="${esc(p.id)}">واتساب</button>
-              ${isAdmin ? `<button class="btn-xs danger" type="button" data-del-pay="${esc(p.id)}" style="margin-right:auto;">حذف</button>` : ''}
+              <button class="btn-xs danger" type="button" data-del-pay="${esc(p.id)}" style="margin-right:auto;">حذف</button>
             </div>
           </div>
         `;
