@@ -1332,13 +1332,18 @@ function verifyStaffSwitch(targetStaff, callback) {
     };
 
     document.getElementById('add-staff-btn').onclick = () => openStaffModal();
-    document.querySelectorAll('[data-pick-staff]').forEach((el) => {
-      el.onclick = () => {
-        store.setActiveStaff(el.dataset.pickStaff);
-        const stf = store.getActiveStaff();
-        toast(`هذا الهاتف يسجل الآن باسم: ${stf.name}`, 'success');
-      };
+  document.querySelectorAll('[data-pick-staff]').forEach((el) => {
+  el.onclick = () => {
+    const targetId = el.dataset.pickStaff;
+    const targetStaff = (store.state.staff_members || []).find((s) => String(s.id) === String(targetId));
+    verifyStaffSwitch(targetStaff, () => {
+      store.setActiveStaff(targetId);
+      const stf = store.getActiveStaff();
+      toast(`تم التبديل إلى ${stf ? stf.name : ''}`, 'success');
+      renderAll(); // لو عندك دالة إعادة رسم الواجهة؛ وإلا اترك سطور التحديث الموجودة كما هي
     });
+  };
+});
     document.querySelectorAll('[data-edit-staff]').forEach((b) => {
       b.onclick = () => {
         const s = store.state.staff_members.find((x) => x.id === b.dataset.editStaff);
