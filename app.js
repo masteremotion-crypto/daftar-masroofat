@@ -414,7 +414,7 @@ grant select, insert, update, delete on table public.attendance to anon, authent
       } else {
         toast('الرقم السري غير صحيح', 'error');
       }
-    };
+    ;
   }
 
   // ------------------ HEADER & NAVIGATION ------------------
