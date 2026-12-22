@@ -384,6 +384,28 @@ grant select, insert, update, delete on table public.attendance to anon, authent
       callback();
       return;
     }
+function verifyStaffSwitch(targetStaff, callback) {
+  if (!targetStaff) return;
+  // المدير بدون PIN يدخل مباشرة كما في منطقك الحالي
+  if (targetStaff.role === 'admin' && !targetStaff.pin) {
+    return callback();
+  }
+  // أي حساب له PIN (مشرف أو مدير) يُطلب منه إدخال رقمه السري
+  if (targetStaff.pin) {
+    const entered = window.prompt(`أدخل الرقم السري لحساب ${targetStaff.name}:`);
+    if (entered === null) return;
+    if (String(entered).trim() !== String(targetStaff.pin).trim()) {
+      window.alert('الرقم السري غير صحيح');
+      return;
+    }
+  } else if (targetStaff.role !== 'admin') {
+    // لو المشرف ليس له PIN في الجدول، امنع الدخول حتى يُعيّن له رقم
+    window.alert('هذا المشرف ليس له رقم سري؛ عيّنه أولاً من الإدارة.');
+    return;
+  }
+  callback();
+}
+    
 
     openModal(`
       <div class="sheet-header">
