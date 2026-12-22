@@ -412,7 +412,7 @@ grant select, insert, update, delete on table public.attendance to anon, authent
         closeModal();
         callback();
       } else {
-        toast('الرقم السري غير صحيح', 'error');
+       toast('الرقم السري غير صحيح', 'error');
       }
     ;
   }
