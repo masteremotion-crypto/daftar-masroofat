@@ -35,12 +35,19 @@
         .filter((s) => s.role === 'admin' && s.pin)
         .map((s) => String(s.pin).trim());
 
-      if (pins.length) {
+      const trusted = pins.includes(localStorage.getItem('manager_device'));
+
+      if (trusted) {
+        // جهاز المدير: تبديل بدون رقم سري
+      } else if (pins.length) {
         const entered = window.prompt('التبديل للمدير فقط. أدخل الرقم السري للمدير:');
         if (entered === null) return;
         if (!pins.includes(entered.trim())) {
           window.alert('الرقم السري غير صحيح');
           return;
+        }
+        if (window.confirm('هل هذا جهاز المدير الشخصي؟\nاضغط OK للتبديل بعد ذلك بدون رقم سري.\nلو ده موبايل مشرف اضغط Cancel.')) {
+          localStorage.setItem('manager_device', entered.trim());
         }
       } else if (active) {
         window.alert('التبديل للمدير فقط. لم يتم تعيين رقم سري للمدير بعد.');
