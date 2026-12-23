@@ -41,16 +41,19 @@
       .filter((s) => s.role === 'admin' && s.pin)
       .map((s) => String(s.pin).trim());
 
-    // رقم المدير مطلوب في كل تبديل
-    if (pins.length) {
-      const entered = window.prompt('أدخل الرقم السري للمدير:');
+    // رقم سري في كل تبديل: رقم المدير، أو رقم صاحب الحساب (للمساعد)
+    const own = target.role !== 'admin' && target.pin ? String(target.pin).trim() : '';
+    const allowed = own ? pins.concat(own) : pins;
+
+    if (allowed.length) {
+      const entered = window.prompt(`أدخل الرقم السري لحساب ${target.name}:`);
       if (entered === null) return;
-      if (!pins.includes(entered.trim())) {
+      if (!allowed.includes(entered.trim())) {
         window.alert('الرقم السري غير صحيح');
         return;
       }
     } else if (active && !isAdmin()) {
-      window.alert('التبديل للمدير فقط. لم يتم تعيين رقم سري للمدير بعد.');
+      window.alert('لم يتم تعيين رقم سري لهذا الحساب.');
       return;
     }
 
