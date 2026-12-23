@@ -1,6 +1,7 @@
 // guard.js — صلاحيات المدير: المدير فقط يبدّل الحسابات ويعدّل ويحذف
 (function () {
   const store = window.store;
+  try { localStorage.removeItem('manager_device'); } catch (e) {} // إلغاء حفظ الجهاز
 
   // الأزرار الممنوعة على المشرف
   const ADMIN_ONLY = [
@@ -30,29 +31,27 @@
     if (!target) return;
     const active = store.getActiveStaff();
 
-    if (!isAdmin() && !(active && active.id === target.id)) {
-      const pins = staff
-        .filter((s) => s.role === 'admin' && s.pin)
-        .map((s) => String(s.pin).trim());
+    // نفس الحساب المفتوح: لا يوجد تبديل
+    if (active && active.id === target.id) {
+      document.getElementById('modal-root').innerHTML = '';
+      return;
+    }
 
-      const trusted = pins.includes(localStorage.getItem('manager_device'));
+    const pins = staff
+      .filter((s) => s.role === 'admin' && s.pin)
+      .map((s) => String(s.pin).trim());
 
-      if (trusted) {
-        // جهاز المدير: تبديل بدون رقم سري
-      } else if (pins.length) {
-        const entered = window.prompt('التبديل للمدير فقط. أدخل الرقم السري للمدير:');
-        if (entered === null) return;
-        if (!pins.includes(entered.trim())) {
-          window.alert('الرقم السري غير صحيح');
-          return;
-        }
-        if (window.confirm('هل هذا جهاز المدير الشخصي؟\nاضغط OK للتبديل بعد ذلك بدون رقم سري.\nلو ده موبايل مشرف اضغط Cancel.')) {
-          localStorage.setItem('manager_device', entered.trim());
-        }
-      } else if (active) {
-        window.alert('التبديل للمدير فقط. لم يتم تعيين رقم سري للمدير بعد.');
+    // رقم المدير مطلوب في كل تبديل
+    if (pins.length) {
+      const entered = window.prompt('أدخل الرقم السري للمدير:');
+      if (entered === null) return;
+      if (!pins.includes(entered.trim())) {
+        window.alert('الرقم السري غير صحيح');
         return;
       }
+    } else if (active && !isAdmin()) {
+      window.alert('التبديل للمدير فقط. لم يتم تعيين رقم سري للمدير بعد.');
+      return;
     }
 
     store.setActiveStaff(target.id);
