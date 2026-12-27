@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>استرجاع البيانات</title></head>
+<body style="font-family:sans-serif;padding:20px;line-height:2">
+<h2>استرجاع البيانات المحفوظة على هذا الجهاز</h2>
+<p id="info"></p>
+<button id="btn" style="font-size:18px;padding:12px 20px" hidden>تحميل الملف</button>
+<script>
+// يقرأ فقط ولا يغير أي شيء
+var raw = localStorage.getItem('dafter_demo_data_v1');
+var info = document.getElementById('info');
+try {
+  var d = JSON.parse(raw);
+  info.textContent = 'طلبة: ' + d.students.length + ' — دفعات: ' + d.payments.length + ' — حضور: ' + (d.attendance || []).length;
+  var btn = document.getElementById('btn');
+  btn.hidden = false;
+  btn.onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+    a.download = 'recovered-data.json';
+    a.click();
+  };
+} catch (e) {
+  info.textContent = 'لا توجد بيانات محفوظة على هذا المتصفح.';
+}
+</script>
+</body>
+</html>

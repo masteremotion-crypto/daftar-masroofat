@@ -82,4 +82,17 @@
       window.alert('هذه العملية للمدير فقط');
     }
   }, true);
+
+  // منع التسجيل إذا لم يكن التطبيق متصلاً بقاعدة البيانات
+  function blockOffline(e) {
+    if (store.mode === 'supabase') return;
+    stop(e);
+    window.alert('التطبيق غير متصل بقاعدة البيانات، ولن يتم التسجيل. تأكد من الإنترنت ثم أعد فتح التطبيق.');
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-att-set], #att-mark-all-btn')) blockOffline(e);
+  }, true);
+  document.addEventListener('submit', (e) => {
+    if (['payment-form', 'student-form', 'group-form', 'staff-form'].includes(e.target.id)) blockOffline(e);
+  }, true);
 })();
