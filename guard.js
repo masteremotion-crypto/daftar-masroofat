@@ -96,3 +96,28 @@
     if (['payment-form', 'student-form', 'group-form', 'staff-form'].includes(e.target.id)) blockOffline(e);
   }, true);
 })();
+
+// إخفاء الإجماليات عن المشرفين
+(function () {
+  const store = window.store;
+  const style = document.createElement('style');
+  style.textContent = `
+    body.not-admin .hero-card,
+    body.not-admin .kpi-grid,
+    body.not-admin #qa-report,
+    body.not-admin .section-head:has(#go-staff-btn),
+    body.not-admin .section-head:has(#go-staff-btn) + .card,
+    body.not-admin .card:has(#export-csv-btn) { display: none !important; }
+  `;
+  document.head.appendChild(style);
+
+  function update() {
+    const active = store.getActiveStaff();
+    document.body.classList.toggle('not-admin', !active || active.role !== 'admin');
+  }
+
+  // يتحدث مع كل إعادة رسم للصفحة
+  new MutationObserver(update).observe(document.getElementById('app-content'), { childList: true });
+  store.onChange(update);
+  update();
+})();
