@@ -57,6 +57,7 @@
       return;
     }
 
+    window.guardAdminOk = target.role === 'admin'; // تم التحقق من رقم المدير
     store.setActiveStaff(target.id);
     document.getElementById('modal-root').innerHTML = '';
     const tab = document.querySelector('.nav-item.active');
@@ -120,4 +121,49 @@
   new MutationObserver(update).observe(document.getElementById('app-content'), { childList: true });
   store.onChange(update);
   update();
+})();
+
+// قفل عند فتح التطبيق على حساب المدير
+(function () {
+  const store = window.store;
+
+  function check() {
+    const active = store.getActiveStaff();
+    if (!active || active.role !== 'admin' || window.guardAdminOk) return;
+    if (document.getElementById('guard-lock')) return;
+    const staff = store.state.staff_members;
+    if (!staff.some((s) => s.role === 'admin' && s.pin)) return;
+
+    const lock = document.createElement('div');
+    lock.id = 'guard-lock';
+    lock.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0F766E;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px';
+    lock.innerHTML = `
+      <form style="width:100%;max-width:300px">
+        <h2>أدخل الرقم السري</h2>
+        <input type="password" required style="width:100%;font-size:20px;padding:12px;margin:14px 0;border:0;border-radius:10px;text-align:center">
+        <button type="submit" style="width:100%;font-size:18px;padding:12px;border:0;border-radius:10px">دخول</button>
+        <p></p>
+      </form>`;
+    lock.querySelector('form').onsubmit = (e) => {
+      e.preventDefault();
+      const pin = lock.querySelector('input').value.trim();
+      const match = (s) => s.pin && String(s.pin).trim() === pin;
+      const members = store.state.staff_members;
+      const user = members.find((s) => s.role === 'admin' && match(s))
+        || members.find((s) => s.role !== 'admin' && match(s));
+      if (!user) {
+        lock.querySelector('p').textContent = 'الرقم السري غير صحيح';
+        return;
+      }
+      window.guardAdminOk = user.role === 'admin';
+      lock.remove();
+      store.setActiveStaff(user.id);
+      const tab = document.querySelector('.nav-item.active');
+      if (tab) tab.click();
+    };
+    document.body.appendChild(lock);
+  }
+
+  store.onChange(check);
+  check();
 })();
